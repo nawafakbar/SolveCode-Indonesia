@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>solvecode.id - Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        ms: {
+                            text: '#242424',
+                            border: '#e6e6e6',
+                            link: '#0067b8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        main {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Gaya khusus untuk Video Background agar memenuhi container */
+        main > .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0; /* Paling bawah */
+        }
+
+        /* Layer 2: Tetap blur & overlay putih transparan */
+        main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            /* backdrop-filter: blur(1px); */
+            z-index: 1; /* Di atas video, di bawah teks */
+        }
+
+        /* Memaksa konten teks dan tombol naik ke lapisan paling depan */
+        main > * {
+            position: relative;
+            z-index: 2; /* Paling atas */
+        }
+
+        .service-card {
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+        }
+    </style>
+</head>
+<body class="bg-white text-ms-text font-sans relative">
+
+    <nav class="flex items-center justify-between px-6 md:px-12 py-3 border-b border-ms-border text-[13px] bg-white z-50 sticky top-0">
+        <div class="flex items-center">
+            <a href="#" class="flex items-center gap-2 font-semibold text-base mr-1">
+                 <img src="image/newlogos.png" alt="" class="w-28 h-8 object-cover ml-1">
+            </a>
+            
+            <div class="h-6 w-px bg-black mx-4 hidden sm:block"></div>
+            
+            <a href="#" class="font-semibold text-base text-[#242424] mr-8 hidden sm:inline-flex items-center gap-1.5 select-none">
+                <span>Software</span>
+                <span class="inline-block overflow-hidden h-[24px] leading-[24px] w-[115px] relative">
+                    <span class="text-rotator flex flex-col transition-transform duration-500 ease-in-out" style="transform: translateY(0px);">
+                        <span class="h-[24px]">Development</span>
+                        <span class="h-[24px]">Deployment</span>
+                        <span class="h-[24px]">Maintenance</span>
+                    </span>
+                </span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-5 text-[#242424]">
+                <div class="relative group py-2">
+                    <button class="hover:underline flex items-center gap-1">Services <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="absolute left-0 top-full mt-0 w-48 bg-white border border-gray-200 shadow-lg hidden group-hover:block transition-all rounded-md overflow-hidden">
+                        <ul class="py-1 text-[13px]">
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Web Development</a></li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Mobile Apps</a></li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative group py-2">
+                    <button class="hover:underline flex items-center gap-1">Tech Stack <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="absolute left-0 top-full mt-0 w-48 bg-white border border-gray-200 shadow-lg hidden group-hover:block transition-all rounded-md overflow-hidden">
+                        <ul class="py-1 text-[13px]">
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Frontend</a></li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Backend</a></li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Cloud & DevOps</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="#" class="hover:underline py-2">Portfolio</a>
+                
+                <div class="relative group py-2">
+                    <button class="hover:underline flex items-center gap-1">About Us <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="absolute left-0 top-full mt-0 w-48 bg-white border border-gray-200 shadow-lg hidden group-hover:block transition-all rounded-md overflow-hidden">
+                        <ul class="py-1 text-[13px]">
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Our Story</a></li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">The Team</a></li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Careers</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="#" class="border border-black px-4 py-1.5 font-semibold hover:bg-black hover:text-white transition-colors">Hire solvecode</a>
+            </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-6">
+            <div class="relative group py-2">
+                <button class="hover:underline flex items-center gap-1">All Solutions <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                <div class="absolute right-0 top-full mt-0 w-56 bg-white border border-gray-200 shadow-lg hidden group-hover:block transition-all rounded-md overflow-hidden">
+                    <ul class="py-1 text-[13px]">
+                        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Enterprise Solutions</a></li>
+                        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">SME Packages</a></li>
+                        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Consulting Services</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <a href="#" class="w-9 h-9 rounded-full border border-gray-400 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:border-gray-600 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            </a >
+        </div>
+
+        <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="flex flex-col justify-center items-center w-8 h-8 space-y-[5px] focus:outline-none z-50">
+                <span id="bar1" class="block w-6 h-[2px] bg-[#242424] transform transition duration-300 ease-in-out origin-center"></span>
+                <span id="bar2" class="block w-6 h-[2px] bg-[#242424] transform transition duration-300 ease-in-out"></span>
+                <span id="bar3" class="block w-6 h-[2px] bg-[#242424] transform transition duration-300 ease-in-out origin-center"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed w-full bg-white border-b border-ms-border shadow-lg z-40 left-0 transition-all duration-300 ease-in-out transform opacity-0 pointer-events-none -translate-y-4 md:hidden top-14">
+        <div class="flex flex-col px-6 py-5 space-y-4 text-[14px] text-[#242424]">
+            <div class="font-semibold text-base sm:hidden flex items-center gap-1.5 select-none">
+            <span>Software</span>
+            <span class="inline-block overflow-hidden h-[24px] leading-[24px] w-[115px] relative">
+                <span class="text-rotator flex flex-col transition-transform duration-500 ease-in-out" style="transform: translateY(0px);">
+                    <span class="h-[24px]">Development</span>
+                    <span class="h-[24px]">Deployment</span>
+                    <span class="h-[24px]">Maintenance</span>
+                </span>
+            </span>
+        </div>
+            <div class="h-px w-full bg-gray-200 sm:hidden"></div>
+            
+            <details class="group">
+                <summary class="hover:underline flex items-center justify-between cursor-pointer list-none outline-none">
+                    Services <svg class="w-4 h-4 opacity-60 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="pl-4 mt-2 space-y-2 text-gray-600">
+                    <a href="#" class="block py-1">Web Development</a>
+                    <a href="#" class="block py-1">Mobile Apps</a>
+                    <a href="#" class="block py-1">UI/UX Design</a>
+                </div>
+            </details>
+
+            <details class="group">
+                <summary class="hover:underline flex items-center justify-between cursor-pointer list-none outline-none">
+                    Tech Stack <svg class="w-4 h-4 opacity-60 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="pl-4 mt-2 space-y-2 text-gray-600">
+                    <a href="#" class="block py-1">Frontend</a>
+                    <a href="#" class="block py-1">Backend</a>
+                    <a href="#" class="block py-1">Cloud & DevOps</a>
+                </div>
+            </details>
+
+            <a href="#" class="hover:underline">Portfolio</a>
+            
+            <details class="group">
+                <summary class="hover:underline flex items-center justify-between cursor-pointer list-none outline-none">
+                    About Us <svg class="w-4 h-4 opacity-60 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="pl-4 mt-2 space-y-2 text-gray-600">
+                    <a href="#" class="block py-1">Our Story</a>
+                    <a href="#" class="block py-1">The Team</a>
+                    <a href="#" class="block py-1">Careers</a>
+                </div>
+            </details>
+
+            <a href="#" class="border border-black px-4 py-2 text-center font-semibold hover:bg-gray-50 transition-colors mt-2 block rounded">Hire solvecode</a>
+            <div class="h-px w-full bg-gray-200 my-2"></div>
+            
+            <details class="group">
+                <summary class="hover:underline flex items-center justify-between cursor-pointer list-none outline-none">
+                    All Solutions <svg class="w-4 h-4 opacity-60 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="pl-4 mt-2 space-y-2 text-gray-600">
+                    <a href="#" class="block py-1">Enterprise Solutions</a>
+                    <a href="#" class="block py-1">SME Packages</a>
+                    <a href="#" class="block py-1">Consulting Services</a>
+                </div>
+            </details>
+
+            <a href="#" class="hover:underline flex items-center gap-2 mt-2">
+                <div class="w-8 h-8 rounded-full border border-gray-400 flex items-center justify-center text-gray-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </div>
+                Profile
+            </a>
+        </div>
+    </div>
+
+    <main class="flex flex-col items-center justify-center pt-16 pb-24 px-6 relative z-10 overflow-hidden">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="video/bg.mp4" type="video/mp4">
+            <!-- <img src="image/bg2.png" alt="Fallback Background"> -->
+        </video>
+
+        <h1 class="text-center text-[#242424] mb-5">
+            <div class="text-5xl sm:text-5xl md:text-[6rem] leading-[1.1] font-normal tracking-tight">Build smarter applications With solvecode.id</div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-5xl sm:text-5xl md:text-[6rem] leading-[1.1] font-normal tracking-tight">                
+                <img src="image/Logos.png" alt="solvecode" class="hidden sm:w-40 sm:h-16 object-cover ml-1">
+                <span class="hidden">solvecode.id</span>
+            </div>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#242424] max-w-2xl text-center mb-8 px-4 sm:px-0">
+            Modern front-end and full-stack development solutions built to help you create, collaborate, and scale across web platforms, mobile ecosystems, and digital infrastructure.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto px-4 sm:px-0">
+            <button class="w-full sm:w-auto bg-black text-white px-8 py-3 sm:py-2.5 rounded-md font-semibold text-[15px] hover:bg-transparent hover:text-black hover:border-[1.5px] hover:border-black transition-colors">
+                Start a project
+            </button>
+            <button class="w-full sm:w-auto bg-transparent text-black border-[1.5px] border-black px-8 py-3 sm:py-2.5 rounded-md font-semibold text-[15px] hover:bg-black hover:text-white transition-colors">
+                View our portfolio
+            </button>
+        </div>
+    </main>
+
+    <!-- <section class="py-16 px-6 md:px-12 bg-white">
+        <h2 class="text-4xl font-normal text-[#242424] mb-8">Jump into our services</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:shadow-md transition-shadow service-card">
+                <div>
+                    <div class="w-12 h-12 mb-5">
+                        <img src="image/larave.png" alt="Web" class="w-full h-full object-contain">
+                    </div>
+                    <p class="font-semibold text-[#242424] text-base mb-2">Web Development</p>
+                    <p class="text-sm text-gray-500">Build fast, scalable, and modern web applications.</p>
+                </div>
+                <a href="#" class="text-sm font-semibold underline text-[#242424] mt-6 block">Open Web Dev</a>
+            </div>
+
+            <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:shadow-md transition-shadow service-card">
+                <div>
+                    <div class="w-12 h-12 mb-5">
+                        <img src="image/Flutter.png" alt="Mobile" class="w-full h-full object-contain">
+                    </div>
+                    <p class="font-semibold text-[#242424] text-base mb-2">Mobile Apps</p>
+                    <p class="text-sm text-gray-500">Native and cross-platform apps for iOS and Android.</p>
+                </div>
+                <a href="#" class="text-sm font-semibold underline text-[#242424] mt-6 block">Open Mobile Apps</a>
+            </div>
+
+            <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:shadow-md transition-shadow service-card">
+                <div>
+                    <div class="w-12 h-12 mb-5">
+                        <img src="image/figma.png" alt="UI/UX" class="w-full h-full object-contain">
+                    </div>
+                    <p class="font-semibold text-[#242424] text-base mb-2">UI/UX Design</p>
+                    <p class="text-sm text-gray-500">Turn ideas into polished, user-friendly interfaces.</p>
+                </div>
+                <a href="#" class="text-sm font-semibold underline text-[#242424] mt-6 block">Open UI/UX</a>
+            </div>
+
+            <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:shadow-md transition-shadow service-card">
+                <div>
+                    <div class="w-12 h-12 mb-5">
+                        <img src="image/cloud.png" alt="Cloud" class="w-full h-full object-contain">
+                    </div>
+                    <p class="font-semibold text-[#242424] text-base mb-2">Cloud & DevOps</p>
+                    <p class="text-sm text-gray-500">Deploy and scale with modern cloud infrastructure.</p>
+                </div>
+                <a href="#" class="text-sm font-semibold underline text-[#242424] mt-6 block">Open Cloud</a>
+            </div>
+
+            <div class="service-card border border-gray-200 rounded-2xl p-6 flex flex-col justify-between min-h-[220px] transition-shadow">
+                <div>
+                    <div class="w-12 h-12 mb-5">
+                        <img src="image/nwflogos.png" alt="Graphic Design" class="w-full h-full object-contain">
+                    </div>
+                    <p class="font-semibold text-[#242424] text-base mb-2">Graphic Design</p>
+                    <p class="text-sm text-gray-500">Creative visuals, branding, and multimedia design solutions.</p>
+                </div>
+                <a href="#" class="text-sm font-semibold underline text-[#242424] mt-6 block">Open Graphic Design</a>
+            </div>
+        </div>
+
+        <div class="flex justify-end mt-6">
+            <a href="#" class="text-sm font-semibold underline text-[#242424]">View all services</a>
+        </div>
+    </section> -->
+
+    <section class="py-16 px-6 md:px-12 bg-white select-none">
+        <h2 class="text-3xl md:text-[2.5rem] font-normal tracking-tight text-[#242424] mb-9">Jump into our services</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            
+            <div class="border border-gray-200/80 rounded-[10px] p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                <div>
+                    <div class="text-[#242424] text-3xl mb-5 flex items-center justify-start h-10">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-bold text-[#242424] text-base mb-2">Web Development</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-relaxed">Build fast, scalable, and modern web applications.</p>
+                </div>
+                <a href="#" class="text-[13px] font-bold text-[#242424] inline-flex items-center gap-1 mt-6">
+                    <span class="group-hover:underline">Open Web Dev</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+                </a>
+            </div>
+
+            <div class="border border-gray-200/80 rounded-[10px] p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                <div>
+                    <div class="text-[#242424] text-3xl mb-5 flex items-center justify-start h-10">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="font-bold text-[#242424] text-base mb-2">Mobile Apps</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-relaxed">Native and cross-platform apps for iOS and Android.</p>
+                </div>
+                <a href="#" class="text-[13px] font-bold text-[#242424] inline-flex items-center gap-1 mt-6">
+                    <span class="group-hover:underline">Open Mobile Apps</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+                </a>
+            </div>
+
+            <div class="border border-gray-200/80 rounded-[10px] p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                <div>
+                    <div class="text-[#242424] text-3xl mb-5 flex items-center justify-start h-10">
+                        <i class="fa-solid fa-bezier-curve"></i>
+                    </div>
+                    <h3 class="font-bold text-[#242424] text-base mb-2">UI/UX Design</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-relaxed">Turn ideas into polished, user-friendly interfaces.</p>
+                </div>
+                <a href="#" class="text-[13px] font-bold text-[#242424] inline-flex items-center gap-1 mt-6">
+                    <span class="group-hover:underline">Open UI/UX</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+                </a>
+            </div>
+
+            <div class="border border-gray-200/80 rounded-[10px] p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                <div>
+                    <div class="text-[#242424] text-3xl mb-5 flex items-center justify-start h-10">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="font-bold text-[#242424] text-base mb-2">Cloud & DevOps</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-relaxed">Deploy and scale with modern cloud infrastructure.</p>
+                </div>
+                <a href="#" class="text-[13px] font-bold text-[#242424] inline-flex items-center gap-1 mt-6">
+                    <span class="group-hover:underline">Open Cloud</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+                </a>
+            </div>
+
+            <div class="border border-gray-200/80 rounded-[10px] p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                <div>
+                    <div class="text-[#242424] text-3xl mb-5 flex items-center justify-start h-10">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="font-bold text-[#242424] text-base mb-2">Graphic Design</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-relaxed">Creative visuals, branding, and multimedia design solutions.</p>
+                </div>
+                <a href="#" class="text-[13px] font-bold text-[#242424] inline-flex items-center gap-1 mt-6">
+                    <span class="group-hover:underline">Open Graphic Design</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 px-6 md:px-12 bg-white overflow-hidden select-none">
+        <h2 class="text-3xl md:text-[2.5rem] font-normal tracking-tight text-[#242424] mb-9">Our work, speaks louder</h2>
+
+        <div id="portfolioSlider" class="w-full overflow-hidden p-2">
+            <div id="portfolioTrack" class="flex gap-5 transition-transform duration-500 ease-in-out will-change-transform">
+
+                <div class="w-[285px] sm:w-[335px] md:w-[300px] flex-shrink-0 bg-white border border-gray-200/80 rounded-[24px] p-3 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-gray-400">
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img src="image/pro3.png" alt="E-Commerce Platform" class="w-full h-full object-cover rounded-xl shadow-sm">
+                        </div>
+                        <div class="p-4">
+                        <h3 class="text-xl font-bold text-[#242424] mt-6 mb-2.5">E-Commerce Platform</h3>
+                        <p class="text-[14px] text-gray-500 leading-relaxed mb-6">
+                            Full-stack web app with payment gateway integration and real-time automated inventory system.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-auto p-4">
+                        <div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                        </div>
+                        <span class="text-[14px] font-bold text-[#242424] group-hover:underline">View project</span>
+                    </div>
+                </div>
+
+                <div class="w-[285px] sm:w-[335px] md:w-[300px] flex-shrink-0 bg-white border border-gray-200/80 rounded-[24px] p-3 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-gray-400">
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img src="image/pro3.png" alt="E-Commerce Platform" class="w-full h-full object-cover rounded-xl shadow-sm">
+                        </div>
+                        <div class="p-4">
+                        <h3 class="text-xl font-bold text-[#242424] mt-6 mb-2.5">E-Commerce Platform</h3>
+                        <p class="text-[14px] text-gray-500 leading-relaxed mb-6">
+                            Full-stack web app with payment gateway integration and real-time automated inventory system.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-auto p-4">
+                        <div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                        </div>
+                        <span class="text-[14px] font-bold text-[#242424] group-hover:underline">View project</span>
+                    </div>
+                </div>
+
+                <div class="w-[285px] sm:w-[335px] md:w-[300px] flex-shrink-0 bg-white border border-gray-200/80 rounded-[24px] p-3 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-gray-400">
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img src="image/pro3.png" alt="E-Commerce Platform" class="w-full h-full object-cover rounded-xl shadow-sm">
+                        </div>
+                        <div class="p-4">
+                        <h3 class="text-xl font-bold text-[#242424] mt-6 mb-2.5">E-Commerce Platform</h3>
+                        <p class="text-[14px] text-gray-500 leading-relaxed mb-6">
+                            Full-stack web app with payment gateway integration and real-time automated inventory system.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-auto p-4">
+                        <div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                        </div>
+                        <span class="text-[14px] font-bold text-[#242424] group-hover:underline">View project</span>
+                    </div>
+                </div>
+
+                <div class="w-[285px] sm:w-[335px] md:w-[300px] flex-shrink-0 bg-white border border-gray-200/80 rounded-[24px] p-3 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-gray-400">
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img src="image/pro3.png" alt="E-Commerce Platform" class="w-full h-full object-cover rounded-xl shadow-sm">
+                        </div>
+                        <div class="p-4">
+                        <h3 class="text-xl font-bold text-[#242424] mt-6 mb-2.5">E-Commerce Platform</h3>
+                        <p class="text-[14px] text-gray-500 leading-relaxed mb-6">
+                            Full-stack web app with payment gateway integration and real-time automated inventory system.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-auto p-4">
+                        <div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                        </div>
+                        <span class="text-[14px] font-bold text-[#242424] group-hover:underline">View project</span>
+                    </div>
+                </div>
+
+                <div class="w-[285px] sm:w-[335px] md:w-[300px] flex-shrink-0 bg-white border border-gray-200/80 rounded-[24px] p-3 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-gray-400">
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img src="image/pro3.png" alt="E-Commerce Platform" class="w-full h-full object-cover rounded-xl shadow-sm">
+                        </div>
+                        <div class="p-4">
+                        <h3 class="text-xl font-bold text-[#242424] mt-6 mb-2.5">E-Commerce Platform</h3>
+                        <p class="text-[14px] text-gray-500 leading-relaxed mb-6">
+                            Full-stack web app with payment gateway integration and real-time automated inventory system.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-auto p-4">
+                        <div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                        </div>
+                        <span class="text-[14px] font-bold text-[#242424] group-hover:underline">View project</span>
+                    </div>
+                </div>
+
+                <div class="w-[285px] sm:w-[335px] md:w-[300px] flex-shrink-0 bg-white border border-gray-200/80 rounded-[24px] p-3 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-gray-400">
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img src="image/pro3.png" alt="E-Commerce Platform" class="w-full h-full object-cover rounded-xl shadow-sm">
+                        </div>
+                        <div class="p-4">
+                        <h3 class="text-xl font-bold text-[#242424] mt-6 mb-2.5">E-Commerce Platform</h3>
+                        <p class="text-[14px] text-gray-500 leading-relaxed mb-6">
+                            Full-stack web app with payment gateway integration and real-time automated inventory system.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-auto p-4">
+                        <div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                        </div>
+                        <span class="text-[14px] font-bold text-[#242424] group-hover:underline">View project</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-8">
+            <div id="portfolioDots" class="flex gap-2"></div>
+            <div class="flex gap-2">
+                <button id="prevBtn" class="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors text-lg font-medium"><i class="fa-solid fa-chevron-left text-[11px]"></i></button>
+                <button id="nextBtn" class="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors text-lg font-medium"><i class="fa-solid fa-chevron-right text-[11px]"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 md:px-12 bg-white select-none">
+        <h2 class="text-3xl md:text-[2.5rem] font-normal tracking-tight text-[#242424] mb-12">Get connected</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
+
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-7">
+                <div class="w-full sm:w-[250px] h-[175px] bg-[#f4f4f6] rounded-xl flexitems-center justify-center flex-shrink-0 overflow-hidden shadow-inner cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                    <img src="image/ct1.png" alt="WhatsApp" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-center pt-1 text-center sm:text-left">
+                    <h3 class="text-2xl md:text-[1.75rem] font-normal text-[#242424] mb-2">Chat via WhatsApp</h3>
+                    <p class="text-[14px] text-gray-500 leading-relaxed mb-4 max-w-sm">
+                        Speak directly with our technical developers for fast response regarding your system blueprints.
+                    </p>
+                    <a href="#" class="bg-[#242424] text-white px-5 py-2 text-[14px] font-semibold rounded-[6px] w-fit mx-auto sm:mx-0 hover:bg-transparent hover:text-black hover:border hover:border-black transition-colors">
+                        Message us
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-7">
+                <div class="w-full sm:w-[250px] h-[175px] bg-[#f4f4f6] rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-inner cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                    <img src="image/ct5.png" alt="Instagram" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-center pt-1 text-center sm:text-left">
+                    <h3 class="text-2xl md:text-[1.75rem] font-normal text-[#242424] mb-2">Follow on Instagram</h3>
+                    <p class="text-[14px] text-gray-500 leading-relaxed mb-4 max-w-sm">
+                        Explore our design exploration, daily updates, tips, and product feature sneak peeks.
+                    </p>
+                    <a href="#" class="bg-[#242424] text-white px-5 py-2 text-[14px] font-semibold rounded-[6px] w-fit mx-auto sm:mx-0 hover:bg-black hover:bg-transparent hover:text-black hover:border hover:border-black transition-colors">
+                        Follow profile
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-7">
+                <div class="w-full sm:w-[250px] h-[175px] bg-[#f4f4f6] rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-inner cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                    <img src="image/ct2.png" alt="Email" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-center pt-1 text-center sm:text-left">
+                    <h3 class="text-2xl md:text-[1.75rem] font-normal text-[#242424] mb-2">Send an Email</h3>
+                    <p class="text-[14px] text-gray-500 leading-relaxed mb-4 max-w-sm">
+                        Have a corporate requirement or formal partnership? Drop us a line detailed specification mail.
+                    </p>
+                    <a href="#" class="bg-[#242424] text-white px-5 py-2 text-[14px] font-semibold rounded-[6px] w-fit mx-auto sm:mx-0 hover:bg-black hover:bg-transparent hover:text-black hover:border hover:border-black transition-colors">
+                        Mail to us
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-7">
+                <div class="w-full sm:w-[250px] h-[175px] bg-[#f4f4f6] rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-inner cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_32px_rgba(0,0,0,0.06)] hover:border-gray-300">
+                    <img src="image/ct3.png" alt="LinkedIn" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-center pt-1 text-center sm:text-left">
+                    <h3 class="text-2xl md:text-[1.75rem] font-normal text-[#242424] mb-2">Connect on LinkedIn</h3>
+                    <p class="text-[14px] text-gray-500 leading-relaxed mb-4 max-w-sm">
+                        Build professional networking, track corporate updates, and look through B2B collaborations.
+                    </p>
+                    <a href="#" class="bg-[#242424] text-white px-5 py-2 text-[14px] font-semibold rounded-[6px] w-fit mx-auto sm:mx-0 hover:bg-black hover:bg-transparent hover:text-black hover:border hover:border-black transition-colors">
+                        View network
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 px-6 md:px-12 bg-white select-none">
+        <div class="flex items-center justify-between mb-10">
+            <h2 class="text-3xl md:text-[2.5rem] font-normal tracking-tight text-[#242424]">Did you know?</h2>
+            <button id="expand-all-btn" class="border border-gray-300 px-4 py-1.5 text-[13px] font-semibold rounded-md hover:bg-gray-50 transition-colors">
+                Expand all
+            </button>
+        </div>
+
+        <div class="border-t border-gray-200">
+            <div class="faq-item border-b border-gray-200 group">
+                <button class="faq-trigger w-full flex items-center justify-between py-7 text-left outline-none">
+                    <div class="flex items-center gap-8 md:gap-24">
+                        <span class="text-[14px] font-bold text-[#242424] min-w-[30px]">01/</span>
+                        <span class="text-base md:text-lg font-semibold text-[#242424]">Solvecode.id memberikan kepemilikan penuh atas source code?</span>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white flex-shrink-0 transition-transform duration-300 icon-box">
+                        <i class="fa-solid fa-plus text-[12px] transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                    <div class="pb-8 pl-[62px] md:pl-[142px] pr-12 text-[15px] text-gray-500 leading-relaxed">
+                        Ya, setiap proyek yang selesai dikerjakan akan diserahkan sepenuhnya kepada klien, termasuk hak akses repositori dan dokumentasi teknis tanpa biaya langganan tersembunyi.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item border-b border-gray-200 group">
+                <button class="faq-trigger w-full flex items-center justify-between py-7 text-left outline-none">
+                    <div class="flex items-center gap-8 md:gap-24">
+                        <span class="text-[14px] font-bold text-[#242424] min-w-[30px]">02/</span>
+                        <span class="text-base md:text-lg font-semibold text-[#242424]">Berapa lama estimasi pengerjaan untuk satu aplikasi?</span>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white flex-shrink-0 transition-transform duration-300 icon-box">
+                        <i class="fa-solid fa-plus text-[12px] transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                    <div class="pb-8 pl-[62px] md:pl-[142px] pr-12 text-[15px] text-gray-500 leading-relaxed">
+                        Estimasi bervariasi tergantung kompleksitas. Aplikasi MVP biasanya memakan waktu 4-8 minggu, sementara sistem enterprise berskala besar bisa memakan waktu 3-6 bulan.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item border-b border-gray-200 group">
+                <button class="faq-trigger w-full flex items-center justify-between py-7 text-left outline-none">
+                    <div class="flex items-center gap-8 md:gap-24">
+                        <span class="text-[14px] font-bold text-[#242424] min-w-[30px]">03/</span>
+                        <span class="text-base md:text-lg font-semibold text-[#242424]">Apakah solvecode juga menangani maintenance pasca rilis?</span>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white flex-shrink-0 transition-transform duration-300 icon-box">
+                        <i class="fa-solid fa-plus text-[12px] transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                    <div class="pb-8 pl-[62px] md:pl-[142px] pr-12 text-[15px] text-gray-500 leading-relaxed">
+                        Tentu. Kami menyediakan paket support teknis dan maintenance bulanan untuk memastikan server tetap stabil dan aplikasi selalu mendapatkan update keamanan terbaru.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item border-b border-gray-200 group">
+                <button class="faq-trigger w-full flex items-center justify-between py-7 text-left outline-none">
+                    <div class="flex items-center gap-8 md:gap-24">
+                        <span class="text-[14px] font-bold text-[#242424] min-w-[30px]">04/</span>
+                        <span class="text-base md:text-lg font-semibold text-[#242424]">Teknologi apa yang digunakan dalam pengembangan?</span>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white flex-shrink-0 transition-transform duration-300 icon-box">
+                        <i class="fa-solid fa-plus text-[12px] transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                    <div class="pb-8 pl-[62px] md:pl-[142px] pr-12 text-[15px] text-gray-500 leading-relaxed">
+                        Kami spesialis di Laravel (Backend), Flutter (Mobile), dan Tailwind/React (Frontend) untuk menghasilkan performa aplikasi yang ringan namun tetap powerfull.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p class="mt-8 text-[12.5px] text-gray-500">
+            * Layanan pengembangan solvecode.id mengikuti standar SLA industri. Ketersediaan tim bisa berubah sewaktu-waktu. <a href="#" class="text-ms-link underline">Pelajari lebih lanjut.</a>
+        </p>
+    </section>
+
+    <div class="px-6 md:px-12 py-5 flex items-center gap-4 bg-white text-[14px] select-none">
+        <span class="text-[#242424] font-medium">Follow solvecode.id</span>
+        <div class="flex items-center gap-4 text-[#242424] text-base">
+            <a href="#" class="hover:opacity-70"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" class="hover:opacity-70"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:opacity-70"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="hover:opacity-70"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:opacity-70"><i class="fa-solid fa-square-rss"></i></a>
+        </div>
+    </div>
+
+    <footer class="bg-[#f2f2f2] text-[#616161] text-[11px] px-6 md:px-12 pt-9 pb-6 select-none">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 xl:gap-8 mb-12">
+            <div>
+                <h4 class="font-semibold text-[#616161] mb-4 text-[12px]">What's new</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:underline">Web Development</a></li>
+                    <li><a href="#" class="hover:underline">Mobile Apps</a></li>
+                    <li><a href="#" class="hover:underline">UI/UX Design</a></li>
+                    <li><a href="#" class="hover:underline">Cloud & DevOps</a></li>
+                    <li><a href="#" class="hover:underline">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-[#616161] mb-4 text-[12px]">Solvecode Store</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:underline">Account profile</a></li>
+                    <li><a href="#" class="hover:underline">Download Center</a></li>
+                    <li><a href="#" class="hover:underline">Store support</a></li>
+                    <li><a href="#" class="hover:underline">Returns</a></li>
+                    <li><a href="#" class="hover:underline">Order tracking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-[#616161] mb-4 text-[12px]">Education</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:underline">Tech for Education</a></li>
+                    <li><a href="#" class="hover:underline">Devices for education</a></li>
+                    <li><a href="#" class="hover:underline">Student Developer Program</a></li>
+                    <li><a href="#" class="hover:underline">Deals for students</a></li>
+                    <li><a href="#" class="hover:underline">AI for education</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-[#616161] mb-4 text-[12px]">Business</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:underline">Solvecode AI</a></li>
+                    <li><a href="#" class="hover:underline">Enterprise Security</a></li>
+                    <li><a href="#" class="hover:underline">SME Digitalization</a></li>
+                    <li><a href="#" class="hover:underline">Custom Infrastructure</a></li>
+                    <li><a href="#" class="hover:underline">Small Business Hub</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-[#616161] mb-4 text-[12px]">Developer & IT</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:underline">Cloud Console</a></li>
+                    <li><a href="#" class="hover:underline">API Documentation</a></li>
+                    <li><a href="#" class="hover:underline">Open Source Projects</a></li>
+                    <li><a href="#" class="hover:underline">Tech Community</a></li>
+                    <li><a href="#" class="hover:underline">Software Engineering</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-[#616161] mb-4 text-[12px]">Company</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:underline">Careers</a></li>
+                    <li><a href="#" class="hover:underline">About Solvecode</a></li>
+                    <li><a href="#" class="hover:underline">Company news</a></li>
+                    <li><a href="#" class="hover:underline">Privacy at Solvecode</a></li>
+                    <li><a href="#" class="hover:underline">Sustainability</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-300/60 pb-5 mb-5 text-[#616161]">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a href="#" class="flex items-center gap-2 hover:underline">
+                    <i class="fa-solid fa-earth-americas text-[13px]"></i> English (United States)
+                </a>
+                <a href="#" class="flex items-center gap-1.5 hover:underline">
+                    <span class="inline-flex items-center bg-blue-600 text-white font-bold text-[8px] px-1 rounded bg-gradient-to-r from-blue-500 to-teal-400"><i class="fa-solid fa-check text-[7px] mr-0.5"></i><i class="fa-solid fa-xmark text-[7px]"></i></span> 
+                    Your Privacy Choices
+                </a>
+                <a href="#" class="hover:underline">Consumer Health Privacy</a>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 lg:justify-end">
+                <a href="#" class="hover:underline">Sitemap</a>
+                <a href="#" class="hover:underline">Contact Solvecode</a>
+                <a href="#" class="hover:underline">Privacy</a>
+                <a href="#" class="hover:underline">Terms of use</a>
+                <a href="#" class="hover:underline">Trademarks</a>
+                <a href="#" class="hover:underline">Safety & eco</a>
+                <a href="#" class="hover:underline">Recycling</a>
+                <a href="#" class="hover:underline">About our ads</a>
+                <span class="text-[#616161]">© solvecode 2026</span>
+            </div>
+        </div>
+
+        <div class="text-[#616161] leading-relaxed text-[10.5px] max-w-7xl">
+            This site runs Solvecode Insights Framework for automated performance optimization and behavioral analytics. By using this site, you consent to the smooth delivery of operational metrics, asset loading protocols, and infrastructure monitoring architectures designed for product improvements. Learn more <a href="#" class="text-blue-600 hover:underline">here</a> and at our <a href="#" class="text-blue-600 hover:underline">Privacy Statement</a>.
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Navbar Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const bar1 = document.getElementById('bar1');
+            const bar2 = document.getElementById('bar2');
+            const bar3 = document.getElementById('bar3');
+            
+            let isMenuOpen = false;
+
+            btn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    bar1.classList.add('translate-y-[7px]', 'rotate-45');
+                    bar2.classList.add('opacity-0');
+                    bar3.classList.add('-translate-y-[7px]', '-rotate-45');
+                    menu.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
+                    menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    bar1.classList.remove('translate-y-[7px]', 'rotate-45');
+                    bar2.classList.remove('opacity-0');
+                    bar3.classList.remove('-translate-y-[7px]', '-rotate-45');
+                    menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                    menu.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+                }
+            });
+
+            // ==================== REWORKED SLIDER CORE ENGINE ====================
+            const track = document.getElementById('portfolioTrack');
+            const sliderWindow = document.getElementById('portfolioSlider');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dotsContainer = document.getElementById('portfolioDots');
+            const cards = track.querySelectorAll(':scope > div');
+            
+            let current = 0;
+            const gap = 20; // Sesuai dengan class Tailwind "gap-5"
+
+            function getCardWidth() {
+                return cards.length > 0 ? cards[0].offsetWidth + gap : 0;
+            }
+
+            function getMaxScroll() {
+                const windowWidth = sliderWindow.offsetWidth;
+                const totalTrackWidth = (cards.length * getCardWidth()) - gap;
+                const maxScroll = totalTrackWidth - windowWidth;
+                return maxScroll > 0 ? maxScroll : 0;
+            }
+
+            function getMaxIndex() {
+                const windowWidth = sliderWindow.offsetWidth;
+                const visibleCards = Math.floor(windowWidth / getCardWidth());
+                const maxIndex = cards.length - (visibleCards > 0 ? visibleCards : 1);
+                return maxIndex > 0 ? maxIndex : 0;
+            }
+
+            function buildSliderDots() {
+                dotsContainer.innerHTML = '';
+                const totalDots = getMaxIndex() + 1;
+                
+                // Render jumlah dots dinamis berdasarkan card sisa yang bisa digeser
+                for (let i = 0; i < totalDots; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === current ? 'bg-black w-4' : 'bg-gray-300'}`;
+                    dot.addEventListener('click', () => {
+                        current = i;
+                        renderSliderPosition();
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function renderSliderPosition() {
+                const cardWidth = getCardWidth();
+                const maxScroll = getMaxScroll();
+                const maxIndex = getMaxIndex();
+
+                if (current > maxIndex) current = maxIndex;
+                if (current < 0) current = 0;
+
+                let targetTransformX = current * cardWidth;
+                
+                // Mencegah sisa whitespace kosong di ujung kanan slider
+                if (targetTransformX > maxScroll) {
+                    targetTransformX = maxScroll;
+                }
+
+                track.style.transform = `translateX(-${targetTransformX}px)`;
+
+                // Update UI state dots active
+                const dots = dotsContainer.querySelectorAll('button');
+                dots.forEach((dot, index) => {
+                    if (index === current) {
+                        dot.className = 'w-4 h-2 rounded-full bg-black transition-all duration-300';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-gray-300 transition-all duration-300';
+                    }
+                });
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (current < getMaxIndex()) {
+                    current++;
+                    renderSliderPosition();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (current > 0) {
+                    current--;
+                    renderSliderPosition();
+                }
+            });
+
+            // Handle responsivitas screen-size (resize browser window)
+            window.addEventListener('resize', () => {
+                buildSliderDots();
+                renderSliderPosition();
+            });
+
+            // Initializer Execution
+            buildSliderDots();
+            renderSliderPosition();
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const expandAllBtn = document.getElementById('expand-all-btn');
+            let allExpanded = false;
+
+            function toggleFAQ(item, forceState = null) {
+                const content = item.querySelector('.faq-content');
+                const icon = item.querySelector('i');
+                const isOpen = forceState !== null ? !forceState : content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+
+                if (isOpen) {
+                    content.style.maxHeight = '0px';
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            }
+
+            faqItems.forEach(item => {
+                const trigger = item.querySelector('.faq-trigger');
+                trigger.addEventListener('click', () => {
+                    // Opsional: Tutup item lain saat satu dibuka (Accordion style)
+                    // faqItems.forEach(i => { if(i !== item) toggleFAQ(i, false); });
+                    toggleFAQ(item);
+                });
+            });
+
+            expandAllBtn.addEventListener('click', () => {
+                allExpanded = !allExpanded;
+                faqItems.forEach(item => toggleFAQ(item, allExpanded));
+                expandAllBtn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
+            });
+
+            // ==================== AUTOMATIC TEXT ROTATOR ENGINE ====================
+            const rotators = document.querySelectorAll('.text-rotator');
+            let textIndex = 0;
+            const totalWords = 3;
+            const lineHeight = 24; // Sesuai dengan utilitas h-[24px] di Tailwind
+
+            setInterval(() => {
+                // Naikkan indeks kata, jika sudah mencapai batas balikkan ke 0
+                textIndex = (textIndex + 1) % totalWords;
+                
+                // Geser posisi container secara vertikal (swipe up/down)
+                rotators.forEach(rotator => {
+                    rotator.style.transform = `translateY(-${textIndex * lineHeight}px)`;
+                });
+            }, 3000); // Berganti otomatis setiap 3 detik
+        });
+    </script>
+</body>
+</html>
