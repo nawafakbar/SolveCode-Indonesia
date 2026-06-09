@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const cards         = track.querySelectorAll(':scope > div');
 
     let current = 0;
-    const gap   = 20; // Sesuai class Tailwind "gap-5"
+    const gap   = 20;
 
     function getCardWidth() {
         return cards.length > 0 ? cards[0].offsetWidth + gap : 0;
