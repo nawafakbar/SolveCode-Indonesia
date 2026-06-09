@@ -33,6 +33,17 @@ main > * {
     z-index: 2;
 }
 
+@keyframes slideGallery {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); } 
+    }
+    .animate-slide-gallery {
+        animation: slideGallery 25s linear infinite; 
+    }
+    .animate-slide-gallery:hover {
+        animation-play-state: paused; 
+    }
+
 /* Service card */
 .service-card {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
