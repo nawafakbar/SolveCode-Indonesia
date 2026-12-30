@@ -28,8 +28,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let isMenuOpen = false;
 
-    btn.addEventListener('click', () => {
+    btn?.addEventListener('click', () => {
         isMenuOpen = !isMenuOpen;
+        btn.setAttribute('aria-expanded', String(isMenuOpen));
         if (isMenuOpen) {
             bar1.classList.add('translate-y-[7px]', 'rotate-45');
             bar2.classList.add('opacity-0');
@@ -45,6 +46,41 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        if (!isMenuOpen) return;
+        btn.click();
+    }));
+
+    document.querySelectorAll('nav .relative.group > button').forEach(trigger => {
+        trigger.setAttribute('aria-haspopup', 'true');
+        trigger.addEventListener('click', () => {
+            const parent = trigger.parentElement;
+            const willOpen = !parent.classList.contains('is-open');
+            document.querySelectorAll('nav .relative.group.is-open').forEach(item => {
+                item.classList.remove('is-open');
+                item.querySelector(':scope > button')?.setAttribute('aria-expanded', 'false');
+            });
+            parent.classList.toggle('is-open', willOpen);
+            trigger.setAttribute('aria-expanded', String(willOpen));
+        });
+    });
+
+    document.addEventListener('click', event => {
+        if (event.target.closest('nav .relative.group')) return;
+        document.querySelectorAll('nav .relative.group.is-open').forEach(item => {
+            item.classList.remove('is-open');
+            item.querySelector(':scope > button')?.setAttribute('aria-expanded', 'false');
+        });
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        document.querySelectorAll('nav .relative.group.is-open').forEach(item => {
+            item.classList.remove('is-open');
+            item.querySelector(':scope > button')?.setAttribute('aria-expanded', 'false');
+        });
+        if (isMenuOpen) btn?.click();
+    });
+
 
     // ==================== PORTFOLIO SLIDER ====================
     const track         = document.getElementById('portfolioTrack');
@@ -52,36 +88,40 @@ document.addEventListener('DOMContentLoaded', function () {
     const prevBtn       = document.getElementById('prevBtn');
     const nextBtn       = document.getElementById('nextBtn');
     const dotsContainer = document.getElementById('portfolioDots');
-    const cards         = track.querySelectorAll(':scope > div');
+    const cards         = track?.querySelectorAll(':scope > div') || [];
 
     let current = 0;
-    const gap   = 20;
+    const gap   = 16;
 
     function getCardWidth() {
-        return cards.length > 0 ? cards[0].offsetWidth + gap : 0;
+        return cards.length > 0 ? cards[0].offsetWidth + 16 : 0;
     }
 
     function getMaxScroll() {
-        const windowWidth     = sliderWindow.offsetWidth;
+        const windowWidth     = sliderWindow?.clientWidth || 0;
         const totalTrackWidth = (cards.length * getCardWidth()) - gap;
         const maxScroll       = totalTrackWidth - windowWidth;
         return maxScroll > 0 ? maxScroll : 0;
     }
 
     function getMaxIndex() {
-        const windowWidth  = sliderWindow.offsetWidth;
+        const windowWidth  = sliderWindow?.clientWidth || 0;
+        if (!getCardWidth()) return 0;
         const visibleCards = Math.floor(windowWidth / getCardWidth());
         const maxIndex     = cards.length - (visibleCards > 0 ? visibleCards : 1);
         return maxIndex > 0 ? maxIndex : 0;
     }
 
     function buildSliderDots() {
+        if (!dotsContainer) return;
         dotsContainer.innerHTML = '';
         const totalDots = getMaxIndex() + 1;
 
         for (let i = 0; i < totalDots; i++) {
             const dot = document.createElement('button');
             dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === current ? 'bg-black w-4' : 'bg-gray-300'}`;
+            dot.setAttribute('aria-label', `Show portfolio items ${i + 1}`);
+            dot.setAttribute('aria-current', i === current ? 'true' : 'false');
             dot.addEventListener('click', () => {
                 current = i;
                 renderSliderPosition();
@@ -91,6 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function renderSliderPosition() {
+        if (!track || !sliderWindow || !dotsContainer) return;
         const cardWidth = getCardWidth();
         const maxScroll = getMaxScroll();
         const maxIndex  = getMaxIndex();
@@ -108,17 +149,18 @@ document.addEventListener('DOMContentLoaded', function () {
         // Update dots active state
         const dots = dotsContainer.querySelectorAll('button');
         dots.forEach((dot, index) => {
+            dot.setAttribute('aria-current', index === current ? 'true' : 'false');
             dot.className = index === current
                 ? 'w-4 h-2 rounded-full bg-black transition-all duration-300'
                 : 'w-2 h-2 rounded-full bg-gray-300 transition-all duration-300';
         });
     }
 
-    nextBtn.addEventListener('click', () => {
+    nextBtn?.addEventListener('click', () => {
         if (current < getMaxIndex()) { current++; renderSliderPosition(); }
     });
 
-    prevBtn.addEventListener('click', () => {
+    prevBtn?.addEventListener('click', () => {
         if (current > 0) { current--; renderSliderPosition(); }
     });
 
@@ -152,6 +194,7 @@ document.addEventListener('DOMContentLoaded', function () {
             icon.classList.replace('fa-plus', 'fa-minus');
             icon.style.transform = 'rotate(180deg)';
         }
+        item.querySelector('.faq-trigger')?.setAttribute('aria-expanded', String(!isOpen));
     }
 
     faqItems.forEach(item => {
@@ -162,8 +205,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    expandAllBtn.addEventListener('click', () => {
-        allExpanded = !allExpanded;
+    expandAllBtn?.addEventListener('click', () => {
+        allExpanded = !Array.from(faqItems).every(item => item.querySelector('.faq-content')?.style.maxHeight !== '0px' && item.querySelector('.faq-content')?.style.maxHeight !== '');
         faqItems.forEach(item => toggleFAQ(item, allExpanded));
         expandAllBtn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
     });
@@ -175,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const totalWords = 3;
     const lineHeight = 24; // Sesuai utilitas h-[24px] di Tailwind
 
-    setInterval(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
         textIndex = (textIndex + 1) % totalWords;
         rotators.forEach(rotator => {
             rotator.style.transform = `translateY(-${textIndex * lineHeight}px)`;
